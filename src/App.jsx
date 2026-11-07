@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route } from 'react-router'
 import CartProvider from './context/CartProvider.jsx'
 import Layout from './components/Layout.jsx'
