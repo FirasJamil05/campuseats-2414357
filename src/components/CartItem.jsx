@@ -1,9 +1,12 @@
+import { Link } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
+import { useAuth } from '../hooks/useAuth.js'
 
 function CartItem({ line }) {
   const { item, qty, note } = line
 
   const { changeQty, removeFromCart, changeNote } = useCart()
+  const { user } = useAuth()
 
   return (
     <li className="cart-line">
@@ -44,23 +47,31 @@ function CartItem({ line }) {
         Remove
       </button>
 
-      {/* Personal feature: Order note */}
-      <div className="cart-note">
-        <label htmlFor={`note-${item.id}`}>
-          Order note
-        </label>
+      {/* Week 5: Personal feature - Order Notes per Item */}
+      {user ? (
+        <div className="cart-note">
+          <label htmlFor={`note-${item.id}`}>
+            Order note
+          </label>
 
-        <textarea
-          id={`note-${item.id}`}
-          rows={3}
-          maxLength={200}
-          placeholder="e.g. Less spicy, no onions"
-          value={note ?? ''}
-          onChange={(event) =>
-            changeNote(item.id, event.target.value)
-          }
-        />
-      </div>
+          <textarea
+            id={`note-${item.id}`}
+            rows={3}
+            maxLength={200}
+            placeholder="e.g. Less spicy, no onions"
+            value={note ?? ''}
+            onChange={(event) =>
+              changeNote(item.id, event.target.value)
+            }
+          />
+        </div>
+      ) : (
+        <div className="cart-note">
+          <Link to="/login" state={{ from: '/cart' }}>
+            Log in to add notes
+          </Link>
+        </div>
+      )}
     </li>
   )
 }

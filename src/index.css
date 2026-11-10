@@ -100,8 +100,6 @@ start; }
 .field-error { color: #b3261e; font-size: 0.85rem; margin: 0; }
 .error { border-left: 4px solid #b3261e; }
 
-
-
 /* Order note section in cart */
 .cart-note {
   grid-column: 1 / -1;
@@ -144,4 +142,31 @@ start; }
   margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+/* Week 5: Login and Register pages */
+.auth-page {
+  max-width: 420px;
+  margin: 2rem auto;
+}
+
+.btn-outline {
+  margin-top: 0.4rem;
+  background: #fff;
+  color: var(--green);
+  border: 1px solid var(--green);
+}
+
+.btn-outline:hover {
+  background: var(--green-light);
+}
+
+.user-name {
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.nav {
+  align-items: center;
+  flex-wrap: wrap;
 }

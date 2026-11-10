@@ -1,9 +1,20 @@
 import { CartContext } from './cart-context.js'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import { useAuth } from '../hooks/useAuth.js'
 
 function CartProvider({ children }) {
-  const [cart, setCart] = useLocalStorage('campuseats-cart', [])
-  const [orders, setOrders] = useLocalStorage('campuseats-orders', [])
+  const { user } = useAuth()
+  const userId = user?.uid ?? 'guest'
+
+  const [cart, setCart] = useLocalStorage(
+    `campuseats-cart-${userId}`,
+    []
+  )
+
+  const [orders, setOrders] = useLocalStorage(
+    `campuseats-orders-${userId}`,
+    []
+  )
 
   const count = cart.reduce(
     (sum, line) => sum + line.qty,
@@ -49,8 +60,10 @@ function CartProvider({ children }) {
     )
   }
 
-  // Personal feature: Order notes per item
+  // Week 5: Order Notes per Item
   function changeNote(itemId, note) {
+    if (!user) return
+
     setCart((previous) =>
       previous.map((line) =>
         line.item.id === itemId
