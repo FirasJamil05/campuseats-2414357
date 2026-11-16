@@ -6,13 +6,9 @@ function CartProvider({ children }) {
   const { user } = useAuth()
   const userId = user?.uid ?? 'guest'
 
+  // Keep the cart in localStorage
   const [cart, setCart] = useLocalStorage(
     `campuseats-cart-${userId}`,
-    []
-  )
-
-  const [orders, setOrders] = useLocalStorage(
-    `campuseats-orders-${userId}`,
     []
   )
 
@@ -26,6 +22,7 @@ function CartProvider({ children }) {
     0
   )
 
+  // Add food to cart
   function addToCart(item) {
     setCart((previous) => {
       const found = previous.find(
@@ -42,6 +39,7 @@ function CartProvider({ children }) {
     })
   }
 
+  // Change quantity
   function changeQty(itemId, delta) {
     setCart((previous) =>
       previous
@@ -54,13 +52,14 @@ function CartProvider({ children }) {
     )
   }
 
+  // Remove food
   function removeFromCart(itemId) {
     setCart((previous) =>
       previous.filter((line) => line.item.id !== itemId)
     )
   }
 
-  // Week 5: Order Notes per Item
+  // Keep your personal feature
   function changeNote(itemId, note) {
     if (!user) return
 
@@ -73,36 +72,20 @@ function CartProvider({ children }) {
     )
   }
 
-  function placeOrder(details) {
-    if (cart.length === 0) return
-
-    const order = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      placedAt: new Date().toISOString(),
-      ...details,
-      lines: cart.map((line) => ({
-        ...line,
-        item: { ...line.item }
-      })),
-      total,
-    }
-
-    setOrders((previous) => [order, ...previous])
+  // Clear cart after successful order
+  function clearCart() {
     setCart([])
-
-    return order
   }
 
   const value = {
     cart,
-    orders,
     count,
     total,
     addToCart,
     changeQty,
     removeFromCart,
     changeNote,
-    placeOrder,
+    clearCart,
   }
 
   return (

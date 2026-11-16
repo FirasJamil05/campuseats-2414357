@@ -1,40 +1,42 @@
 import { Link, useParams } from 'react-router'
+import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
-import { useVendors } from '../hooks/useVendors.js'
 
 function VendorPage() {
   const { id } = useParams()
-  const { vendors, loading, error, reload } = useVendors()
+  const { vendor, menu, loading, error } = useVendor(id)
 
   if (loading) return <Loading />
-  if (error) return <ErrorMessage message={error} onRetry={reload} />
-
-  const vendor = vendors.find((v) => v.id === id)
-
-  if (!vendor) {
+  if (error) {
     return (
-      <section className="card">
-        <h2>Vendor not found</h2>
-        <p>There is no vendor with that ID.</p>
-        <Link to="/">Back to vendors</Link>
-      </section>
+      <ErrorMessage
+        message={error}
+        onRetry={() => window.location.reload()}
+      />
     )
   }
 
+  if (!vendor) {
+    return (
+      <p>
+        Vendor not found.
+        <Link to="/">Back to vendors</Link>
+      </p>
+    )
+  }
+
+  // Each cart line must know its vendor, so orders can be split per vendor.
+  // Add vendor information to each menu item
+  const items = menu.map((item) => ({ ...item, vendorName: vendor.name, vendorId: vendor.id }))
+
   return (
-    <>
+    <section>
       <p><Link to="/">← All vendors</Link></p>
-      <section>
-        <h2 className="section-title">
-          Menu: {vendor.name}
-        </h2>
-        <p className="muted">
-          {vendor.location} · {vendor.openHours}
-        </p>
-        <MenuList items={vendor.menu} />
-      </section>
-    </>
+      <h2 className="section-title">{vendor.name}</h2>
+      <p className="muted">{vendor.location} · {vendor.openHours}</p>
+      <MenuList items={items} />
+    </section>
   )
 }
 

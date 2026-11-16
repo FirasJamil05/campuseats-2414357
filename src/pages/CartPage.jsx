@@ -1,24 +1,39 @@
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
+
 import CartItem from '../components/CartItem.jsx'
 import CheckoutForm from '../components/CheckoutForm.jsx'
+
 import { useCart } from '../hooks/useCart.js'
+import { useAuth } from '../hooks/useAuth.js'
+import { placeOrders } from '../services/orders.js'
 
 function CartPage() {
-  const { cart, total, placeOrder } = useCart()
+  const {cart, total, clearCart} = useCart()
+  const { user } = useAuth()
   const navigate = useNavigate()
+  const [error, setError] = useState('')
 
-  function handlePlaceOrder(details) {
-    const order = placeOrder(details)
-    if (order) navigate('/orders')
+  async function handlePlaceOrder(details) {
+    setError('')
+    try { // TODO 4: await placeOrders(user, cart, details), then clearCart(), then navigate('/orders') 
+     await placeOrders(user, cart, details)
+     clearCart()
+     navigate('/orders')
+    } catch (err) {
+      setError(`Could not place the order: ${err.message}`)
+    }
   }
 
   if (cart.length === 0) {
     return (
       <section>
         <h2 className="section-title">Your cart</h2>
+
         <p className="muted">
           Your cart is empty. Pick something from a menu first.
         </p>
+
         <Link to="/">Browse vendors</Link>
       </section>
     )
@@ -44,8 +59,17 @@ function CartPage() {
           </p>
         </div>
 
-        <CheckoutForm onPlaceOrder={handlePlaceOrder} />
+        <CheckoutForm
+          defaultName={user?.displayName ?? ''}
+          onPlaceOrder={handlePlaceOrder}
+        />
       </div>
+
+      {error && (
+        <p className="field-error" role="alert">
+          {error}
+        </p>
+      )}
     </section>
   )
 }

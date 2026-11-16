@@ -35,3 +35,21 @@ NONE
   system to use Context and React Router, while keeping my existing checkout form and order notes.
 - One thing the AI got wrong and how I fixed it: I checked the suggested code against my existing files and made sure the 
   imports, component names and folder paths matched my project.
+
+## Week 5
+- Tool(s): ChatGPT
+- What I asked for: I asked ChatGPT to help me implement Firebase Authentication, create AuthProvider and useAuth, build login and register
+  pages, protect routes and update my Order Notes per Item feature.
+- What I kept, changed or rejected and why: I kept the coding suggestions that followed the Lab 5 requirements. I adapted the code to match my   
+  existing CampusEats files and changed the local storage keys to use each student's Firebase UID.
+- One thing the AI got wrong and how I fixed it: The initial cart storage used one shared key for all users. I fixed this by adding the user's  
+  UID to the storage key so each student has separate cart items, order notes and order history.
+
+## Week 6
+- Tool(s): ChatGPT
+- What I asked for: I asked ChatGPT to explain Cloud Firestore, help me for TODO sections and help connect my CampusEats application to      
+  Firestore.
+- What I kept, changed or rejected, and why: I kept the code suggestions that followed the lab requirements. I adapted the code to match my      
+  existing CampusEats project and kept my Order Notes per Item feature.
+- One thing the AI got wrong and how I fixed it: I checked the suggested code against my existing project structure and corrected any import     
+  paths or code that did not match my files.

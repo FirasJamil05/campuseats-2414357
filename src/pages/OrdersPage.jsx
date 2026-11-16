@@ -1,67 +1,98 @@
 import { Link } from 'react-router'
-import { useCart } from '../hooks/useCart.js'
+import { useMyOrders } from '../hooks/useMyOrders.js'
+import { Loading, ErrorMessage } from '../components/Status.jsx'
+import OrderStatus from '../components/OrderStatus.jsx'
+import OrderActions from '../components/OrderActions.jsx'
 
 function OrdersPage() {
-  const { orders } = useCart()
+  const {
+    orders,
+    loading,
+    error
+  } = useMyOrders()
+
+  if (loading) return <Loading />
+
+  if (error) {
+    return (
+      <ErrorMessage
+        message={error}
+        onRetry={() => window.location.reload()}
+      />
+    )
+  }
+
+  if (orders.length === 0) {
+    return (
+      <section>
+        <h2 className="section-title">My Orders</h2>
+
+        <p className="muted">
+          No orders yet. <Link to="/">Browse vendors</Link>.
+        </p>
+      </section>
+    )
+  }
 
   return (
     <section>
       <h2 className="section-title">My Orders</h2>
 
-      {orders.length === 0 ? (
-        <p className="muted">
-          No orders yet. <Link to="/">Browse vendors</Link>.
-        </p>
-      ) : (
-        <div className="orders-list">
-          {orders.map((order) => (
-            <article className="card order-card" key={order.id}>
-              <h3>Order placed</h3>
+      <ul className="order-list">
+        {orders.map((order) => (
+          <li key={order.id} className="card">
 
-              <p className="muted">
-                {new Date(order.placedAt).toLocaleString('en-MY')}
-              </p>
+            <p className="cart-name">
+              {order.vendorName} · pickup {order.pickupTime}
+            </p>
 
-              <p>
-                <strong>Name:</strong> {order.name}
-              </p>
+            <p>
+              <strong>Name:</strong> {order.studentName}
+            </p>
 
-              <p>
-                <strong>Mahallah:</strong> {order.mahallah}
-              </p>
+            <p>
+              <strong>Mahallah:</strong> {order.mahallah}
+            </p>
 
-              <p>
-                <strong>Pickup Time:</strong> {order.pickupTime}
-              </p>
+            <ul className="order-items">
+              {order.items.map((item) => (
+                <li key={item.itemId}>
+                  <span>
+                    {item.name} × {item.qty}
+                  </span>
 
-              <ul className="order-items">
-                {order.lines.map((line) => (
-                  <li key={line.item.id}>
-                    <span>
-                      {line.item.name} × {line.qty}
-                    </span>
-
-                    <span>
-                      RM {(line.item.price * line.qty).toFixed(2)}
-                    </span>
-
-                    {/* B4: Display saved order notes */}
-                    {line.note?.trim() && (
-                      <p className="order-saved-note">
-                        <strong>Order note:</strong> {line.note}
+                  <span>
+                    RM {(item.price * item.qty).toFixed(2)}
+                  </span>
+                  {item.note?.trim() && (
+                    <p className="order-saved-note">
+                      <strong>Order note:</strong> {item.note}
                       </p>
                     )}
-                  </li>
-                ))}
-              </ul>
+                </li>
+              ))}
+            </ul>
 
-              <p className="cart-total">
-                Total: RM {order.total.toFixed(2)}
-              </p>
-            </article>
-          ))}
-        </div>
-      )}
+            <p className="muted">
+              Placed{' '}
+              {order.createdAt
+                ? order.createdAt.toDate().toLocaleString('en-MY')
+                : 'just now'}
+            </p>
+
+            <p className="price">
+              RM {order.total.toFixed(2)}
+            </p>
+
+            <OrderStatus status={order.status} />
+
+            {order.status === 'Received' && (
+              <OrderActions order={order} />
+            )}
+
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

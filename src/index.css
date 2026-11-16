@@ -44,7 +44,17 @@ body { margin: 0; }
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 .card h2, .card h3 { margin: 0 0 0.25rem; }
-.vendor-card { display: flex; gap: 1rem; align-items: center; }
+.vendor-card {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  border: 2px solid transparent;
+}
+.vendor-card:hover {
+  border-color: var(--green-light);
+}
 .thumb {
   width: 64px; height: 64px; flex-shrink: 0;
   display: grid; place-items: center;
@@ -66,34 +76,25 @@ body { margin: 0; }
 .footer { text-align: center; color: var(--muted); padding: 2rem 1rem; font-size: 0.85rem; }
 
 /* Week 2 additions */
-.vendor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,
-1fr)); gap: 1rem; }
-button.card { font: inherit; color: inherit; text-align: left; border: 2px solid
-transparent; cursor: pointer; width: 100%; }
+.vendor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+button.card { font: inherit; color: inherit; text-align: left; border: 2px solid transparent; cursor: pointer; width: 100%; }
 button.card:hover { border-color: var(--green-light); }
 .vendor-card.selected { border-color: var(--green); }
 .card h3 { font-size: 1.05rem; }
-.tag { display: inline-block; margin: 0 0 0.3rem; padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--green-light); color: var(--green); font-size:
-0.75rem; font-weight: 600; }
+.tag { display: inline-block; margin: 0 0 0.3rem; padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--green-light); color: var(--green); font-size: 0.75rem; font-weight: 600; }
 
-.link { background: none; border: 0; padding: 0; font: inherit; color: #fff; cursor:
-pointer; }
+/* Week 3 additions */
+.link { background: none; border: 0; padding: 0; font: inherit; color: #fff; cursor: pointer; }
 .link.danger { color: #b3261e; font-size: 0.9rem; }
-.cart-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; align-items:
-start; }
+.cart-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; align-items: start; }
 @media (max-width: 720px) { .cart-layout { grid-template-columns: 1fr; } }
 .cart-list { list-style: none; margin: 0; padding: 0; }
-.cart-line { display: grid; grid-template-columns: 1fr auto auto auto; gap: 1rem;
- align-items: center; padding: 0.75rem 0; border-bottom: 1px solid
-#e4e7eb; }
+.cart-line { display: grid; grid-template-columns: 1fr auto auto auto; gap: 1rem; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid #e4e7eb; }
 .cart-name { margin: 0; font-weight: 600; }
 .qty { display: flex; align-items: center; gap: 0.5rem; }
-.qty button { width: 32px; height: 32px; border-radius: 8px; border: 1px solid
-#c5cbd3;
- background: #fff; cursor: pointer; }
+.qty button { width: 32px; height: 32px; border-radius: 8px; border: 1px solid #c5cbd3; background: #fff; cursor: pointer; }
 .line-total { font-weight: 600; margin: 0; }
-.cart-total { text-align: right; font-size: 1.15rem; font-weight: 700; margin: 1rem 0
-0; }
+.cart-total { text-align: right; font-size: 1.15rem; font-weight: 700; margin: 1rem 0 0; }
 .form { display: flex; flex-direction: column; gap: 0.35rem; }
 .form label { font-weight: 600; font-size: 0.9rem; margin-top: 0.5rem; }
 .form input, .form select { padding: 0.5rem; border: 1px solid #c5cbd3; border-radius: 8px; font: inherit; }
@@ -110,15 +111,19 @@ start; }
   margin-top: 10px;
 }
 
+/* Order note label */
 .cart-note label {
   display: block;
   font-size: 1rem;
+  font-weight: 400;
   color: #14243a;
 }
 
+/* Order note text box */
 .cart-note textarea {
   display: block;
   width: 100%;
+  box-sizing: border-box;
   min-height: 65px;
   padding: 8px;
   border: 1px solid #c5cbd3;
@@ -128,6 +133,7 @@ start; }
   resize: vertical;
 }
 
+/* When user clicks the text box */
 .cart-note textarea:focus {
   outline: 2px solid #006b60;
   outline-offset: 1px;
@@ -145,28 +151,19 @@ start; }
 }
 
 /* Week 5: Login and Register pages */
-.auth-page {
-  max-width: 420px;
-  margin: 2rem auto;
-}
+.auth-page {max-width: 420px;margin: 2rem auto;}
+.btn-outline {margin-top: 0.4rem;background: #fff;color: var(--green);border: 1px solid var(--green);}
+.btn-outline:hover {background: var(--green-light);}
+.user-name {color: #fff;font-size: 0.9rem;}
+.nav {align-items: center;flex-wrap: wrap;}
 
-.btn-outline {
-  margin-top: 0.4rem;
-  background: #fff;
-  color: var(--green);
-  border: 1px solid var(--green);
-}
+/* Week 6: Order status */
+.status-steps {display: flex; gap: 0.4rem; list-style: none; padding: 0; flex-wrap: wrap;}
+.status-steps li {padding: 0.15rem 0.6rem;border-radius: 999px;background: #eef0f3;font-size: 0.8rem;}
+.status-steps li.done {background: var(--green);color: #fff;}
 
-.btn-outline:hover {
-  background: var(--green-light);
-}
-
-.user-name {
-  color: #fff;
-  font-size: 0.9rem;
-}
-
-.nav {
-  align-items: center;
-  flex-wrap: wrap;
-}
+/* Week 6: Order actions */
+.order-actions {display: flex;flex-wrap: wrap;gap: 0.5rem;align-items: center;margin-top: 0.6rem;}
+.order-actions input {width: auto;}
+.btn-small {padding: 0.3rem 0.8rem;font-size: 0.85rem;}
+.order-list {list-style: none;padding: 0;display: grid;gap: 1rem;}
