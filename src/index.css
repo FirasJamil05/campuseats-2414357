@@ -167,3 +167,51 @@ button.card:hover { border-color: var(--green-light); }
 .order-actions input {width: auto;}
 .btn-small {padding: 0.3rem 0.8rem;font-size: 0.85rem;}
 .order-list {list-style: none;padding: 0;display: grid;gap: 1rem;}
+
+/* Week 7: Become a Vendor application form */
+.vendor-application-form {
+  max-width: 500px;
+  margin-top: 1.5rem;
+  gap: 0.8rem;
+}
+
+.vendor-application-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.vendor-application-form input {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #c5cbd3;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.vendor-application-form button {
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vendor-application-form button:hover {
+  background: #005249;
+}
+
+.vendor-application-form button:disabled {
+  background: #c5cbd3;
+  cursor: not-allowed;
+}
+
+.photo {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 8px;
+}

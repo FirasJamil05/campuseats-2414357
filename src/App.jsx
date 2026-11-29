@@ -1,3 +1,4 @@
+import DashboardPage from './pages/DashboardPage.jsx'
 import { BrowserRouter, Routes, Route } from 'react-router'
 import CartProvider from './context/CartProvider.jsx'
 import Layout from './components/Layout.jsx'
@@ -9,9 +10,12 @@ import NotFoundPage from './pages/NotFoundPage.jsx'
 import { AuthProvider } from './context/AuthProvider.jsx'
 import { useAuth } from './hooks/useAuth.js'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
+import RoleRoute from './components/RoleRoute.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import SeedPage from './pages/SeedPage.jsx'
+import BecomeVendorPage from './pages/BecomeVendorPage.jsx'
+import AdminPage from './pages/AdminPage.jsx'
 
 function AppRoutes() {
   const { user } = useAuth()
@@ -25,14 +29,39 @@ function AppRoutes() {
           <Route path="vendor/:id" element={<VendorPage />} />
 
           <Route path="login" element={<LoginPage />} />
-          
-          {import.meta.env.DEV && (<Route path="seed" element={<SeedPage />} />)}
+
+          {import.meta.env.DEV && (
+            <Route element={<RoleRoute roles={['admin']} />}>
+              <Route path="seed" element={<SeedPage />} />
+              </Route>
+            )}
 
           <Route path="register" element={<RegisterPage />} />
 
           <Route element={<ProtectedRoute />}>
             <Route path="cart" element={<CartPage />} />
             <Route path="orders" element={<OrdersPage />} />
+
+            <Route element={<RoleRoute roles={['vendor']} />}>
+              <Route
+                path="dashboard"
+                element={<DashboardPage />}
+              />
+            </Route>
+
+            <Route element={<RoleRoute roles={['admin']} />}>
+              <Route
+                path="admin"
+                element={<AdminPage />}
+              />
+            </Route>
+
+            <Route element={<RoleRoute roles={['student']} />}>
+              <Route
+              path="become-vendor"
+              element={<BecomeVendorPage />}
+              />
+            </Route>
           </Route>
 
           <Route path="*" element={<NotFoundPage />} />

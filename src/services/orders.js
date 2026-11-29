@@ -1,5 +1,6 @@
 import { collection, doc, onSnapshot, query, where, serverTimestamp, writeBatch, updateDoc, deleteDoc } from 'firebase/firestore'
 import { db } from '../firebase.js'
+export const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
 
 // One order per vendor in the cart, all in a single batch.
 // Place one order for each vendor
@@ -20,6 +21,7 @@ export async function placeOrders(user, cart, details) {
       pickupTime: details.pickupTime,
       vendorId,
       vendorName: lines[0].item.vendorName,
+      vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
       items: lines.map(({ item, qty, note }) => ({
         itemId: item.id,
         name: item.name,
@@ -79,3 +81,26 @@ export function cancelOrder(orderId) {
     doc(db, 'orders', orderId)
   )
 }
+
+
+// Read orders belonging to one vendor
+export function subscribeToVendorOrders(ownerUid, onData, onError) {
+  const q = query(
+    collection(db, 'orders'),
+    where('vendorOwnerUid', '==', ownerUid)
+  )
+
+  return onSnapshot(
+    q,
+    (snapshot) =>
+      onData(snapshot.docs.map((d) => ({
+        id: d.id,
+        ...d.data()
+      }))),
+    onError,
+  )
+}
+
+// Update order status
+export const updateOrderStatus = (orderId, status) =>
+  updateDoc(doc(db, 'orders', orderId), { status })
