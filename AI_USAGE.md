@@ -53,3 +53,12 @@ NONE
   existing CampusEats project and kept my Order Notes per Item feature.
 - One thing the AI got wrong and how I fixed it: I checked the suggested code against my existing project structure and corrected any import     
   paths or code that did not match my files.
+
+## Week 7
+- Tool(s): ChatGPT
+- What I asked AI: I asked ChatGPT for help implementing and understanding the Lab 7 features, including user roles, vendor applications, admin
+  approval, the vendor dashboard, menu management, Firestore security rules and my B6 personal feature (Order Notes per Item). I also asked for step by step guidance on testing Firestore permissions and preparing the M2 screenshots.
+- What I kept, changed or rejected, and why: I used the explanations and coding guidance to implement the required features. I kept the order  
+  note display in the vendor dashboard and tested that students could not modify the order's items field. I also checked the Firestore rules using Rules Playground and captured the required screenshots.
+- One thing the AI got wrong and how I fixed it: AI initially provided example menu item fields and values without knowing my actual Firestore   
+  document structure. I checked my own menu item document and used the correct fields and values for the simulation instead.
