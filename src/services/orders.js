@@ -1,5 +1,6 @@
 import { collection, doc, onSnapshot, query, where, serverTimestamp, writeBatch, updateDoc, deleteDoc } from 'firebase/firestore'
 import { db } from '../firebase.js'
+import { prepareCartLinesForOrder } from '../features.js'
 export const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
 
 // One order per vendor in the cart, all in a single batch.
@@ -14,6 +15,8 @@ export async function placeOrders(user, cart, details) {
   const batch = writeBatch(db)
   for (const [vendorId, lines] of byVendor) {
     const ref = doc(collection(db, 'orders'))
+    // Prepare cart items and trim their order notes.
+    const orderLines = prepareCartLinesForOrder(lines)
     batch.set(ref, {
       studentUid: user.uid,
       studentName: details.name,
@@ -22,12 +25,12 @@ export async function placeOrders(user, cart, details) {
       vendorId,
       vendorName: lines[0].item.vendorName,
       vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
-      items: lines.map(({ item, qty, note }) => ({
+      items: orderLines.map(({ item, qty, note }) => ({
         itemId: item.id,
         name: item.name,
         price: item.price,
         qty,
-        note: note ?? ''
+        note,
       })),
       total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
       status: 'Received',
