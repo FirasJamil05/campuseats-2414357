@@ -40,19 +40,19 @@ NONE
 - Tool(s): ChatGPT
 - What I asked for: I asked ChatGPT to help me implement Firebase Authentication, create AuthProvider and useAuth, build login and register
   pages, protect routes and update my Order Notes per Item feature.
-- What I kept, changed or rejected and why: I kept the coding suggestions that followed the Lab 5 requirements. I adapted the code to match my   
-  existing CampusEats files and changed the local storage keys to use each student's Firebase UID.
-- One thing the AI got wrong and how I fixed it: The initial cart storage used one shared key for all users. I fixed this by adding the user's  
-  UID to the storage key so each student has separate cart items, order notes and order history.
+- What I kept, changed or rejected and why: I kept the coding suggestions that followed the Lab 5 requirements. I adapted the code to match  
+  my existing CampusEats files and changed the local storage keys to use each student's Firebase UID.
+- One thing the AI got wrong and how I fixed it: The initial cart storage used one shared key for all users. I fixed this by adding the 
+  user's UID to the storage key so each student has separate cart items, order notes and order history.
 
 ## Week 6
 - Tool(s): ChatGPT
 - What I asked for: I asked ChatGPT to explain Cloud Firestore, help me for TODO sections and help connect my CampusEats application to      
   Firestore.
-- What I kept, changed or rejected, and why: I kept the code suggestions that followed the lab requirements. I adapted the code to match my      
-  existing CampusEats project and kept my Order Notes per Item feature.
-- One thing the AI got wrong and how I fixed it: I checked the suggested code against my existing project structure and corrected any import     
-  paths or code that did not match my files.
+- What I kept, changed or rejected, and why: I kept the code suggestions that followed the lab requirements. I adapted the code to match 
+  my existing CampusEats project and kept my Order Notes per Item feature.
+- One thing the AI got wrong and how I fixed it: I checked the suggested code against my existing project structure and corrected any 
+  import paths or code that did not match my files.
 
 ## Week 7
 - Tool(s): ChatGPT
@@ -60,5 +60,12 @@ NONE
   approval, the vendor dashboard, menu management, Firestore security rules and my B6 personal feature (Order Notes per Item). I also asked for step by step guidance on testing Firestore permissions and preparing the M2 screenshots.
 - What I kept, changed or rejected, and why: I used the explanations and coding guidance to implement the required features. I kept the order  
   note display in the vendor dashboard and tested that students could not modify the order's items field. I also checked the Firestore rules using Rules Playground and captured the required screenshots.
-- One thing the AI got wrong and how I fixed it: AI initially provided example menu item fields and values without knowing my actual Firestore   
-  document structure. I checked my own menu item document and used the correct fields and values for the simulation instead.
+- One thing the AI got wrong and how I fixed it: AI initially provided example menu item fields and values without knowing my actual  
+  Firestore document structure. I checked my own menu item document and used the correct fields and values for the simulation instead.
+
+## Week 8
+- Tool(s): ChatGPT
+- What I asked AI: I asked ChatGPT for guidance on improving CampusEats performance using memo, useCallback, useMemo and React lazy loading. I 
+  also asked for help configuring Vitest, writing checkout validation tests, component tests and ProtectedRoute tests. For my B6 personal feature, Order Notes per Item, I asked AI to help move the note preparation logic into a pure function and write tests for normal, spaces-only and long notes. I also asked for help deploying CampusEats to Firebase Hosting and testing the live website.
+- What I kept, changed or rejected, and why: I applied the performance improvements, including memoizing MenuItemCard and lazy loading the 
+  Dashboard, Admin and Seed pages. I moved checkout validation into src/validation.js and created automated tests. I also created src/features.js to trim order notes before saving them, and tested the feature using Vitest. I deployed CampusEats to Firebase Hosting and adjusted the mobile header CSS to improve its layout on phone screens. All 11 automated tests passed.
