@@ -69,3 +69,14 @@ NONE
   also asked for help configuring Vitest, writing checkout validation tests, component tests and ProtectedRoute tests. For my B6 personal feature, Order Notes per Item, I asked AI to help move the note preparation logic into a pure function and write tests for normal, spaces-only and long notes. I also asked for help deploying CampusEats to Firebase Hosting and testing the live website.
 - What I kept, changed or rejected, and why: I applied the performance improvements, including memoizing MenuItemCard and lazy loading the 
   Dashboard, Admin and Seed pages. I moved checkout validation into src/validation.js and created automated tests. I also created src/features.js to trim order notes before saving them, and tested the feature using Vitest. I deployed CampusEats to Firebase Hosting and adjusted the mobile header CSS to improve its layout on phone screens. All 11 automated tests passed.
+
+## Week 9
+- Tool(s): Claude
+- What I asked AI: I asked Claude to guide me step by step through Lab 9 Part B, including the TODO parts: the manifest and icons, the service
+  worker, the Install app button, the firebase.json header and my B5 feature, Order Notes per Item.
+- What I kept, changed or rejected, and why: Claude first gave me a complete zip file. I asked for step by step guidance instead, so I could make
+  and test each change myself. I kept savedEvent in useInstallPrompt.js, which is not in the lab sheet, because my Header is rebuilt at login and
+  logout and the button would disappear.
+- One thing the AI got wrong and how I fixed it: Claude's first version added the My cart shortcut but kept VERSION as campuseats-v1, so browsers
+  that had already opened my app would still get the old manifest from the cache. I changed VERSION to campuseats-v2 and checked in DevTools that
+  the old cache was deleted.
