@@ -13,6 +13,7 @@
         { "src": "/icons/maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
     ],
     "shortcuts": [
-        { "name": "My orders", "short_name": "Orders", "url": "/orders" }
+        { "name": "My orders", "short_name": "Orders", "url": "/orders" },
+        { "name": "My cart", "short_name": "Cart", "url": "/cart" }
     ]
 }

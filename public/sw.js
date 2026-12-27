@@ -1,7 +1,7 @@
 // CampusEats service worker, written by hand (Lab 9 B2).
 // Change VERSION every time you change this file, so phones install the new
 // worker and drop the old cache.
-const VERSION = 'campuseats-v1'
+const VERSION = 'campuseats-v2'
 
 // The app shell files whose names never change.
 const SHELL = [
