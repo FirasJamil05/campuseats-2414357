@@ -31,6 +31,25 @@ export default defineConfig({
       workbox: {
         // Precache every built file, including the lazy pages (Dashboard, Admin).
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
+        // Any page URL (/vendor/abc, /orders) opens offline from index.html... 
+        navigateFallback: '/index.html',
+        // ...except /__/auth/ (Firebase Hosting): Google sign-in needs the network.
+        navigateFallbackDenylist: [/^\/__\//], // TODO 2
+        // Each urlPattern is copied into sw.js as text: write it in full.
+        runtimeCaching: [
+          {
+            // Menu photos: links to other sites, and a photo rarely changes.
+            urlPattern: ({ request }) => request.destination === 'image',
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'menu-images',
+              // TODO 3: 30 days, in seconds
+              expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              // 0 = an image from another site (an "opaque" response)
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
       },
     }),
   ],

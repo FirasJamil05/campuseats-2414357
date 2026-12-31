@@ -23,3 +23,15 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## Live
 https://campuseats-2414357.web.app
+
+## Offline behaviour
+| Request | Handled by | Strategy | Why |
+|---|---|---|---|
+| App shell (HTML, JS, CSS) | Precache | Precache | Opens instantly, offline |
+| Page URLs (/, /vendor/:id) | navigateFallback | index.html | These pages are not real files. The worker returns index.html and React Router shows the right page, even offline |
+| /__/auth/ (Google sign-in) | Denylist | Network only | Google sign-in needs the internet, so the worker must not answer it with index.html |
+| Menu photos (links) | menu-images | CacheFirst | A photo rarely changes, so loading the saved copy is faster and saves mobile data. Up to 60 photos are kept for 30 days |
+| Firestore and Auth | Not the worker | (Week 11) | Menus, orders and login must be up to date. Firestore has its own offline cache, which I switch on in Week 11 |
+
+## Order Notes per Item: why no cache rule
+An order note is text that the student types, not a file that the app downloads, so the service worker has nothing to cache. While the student is still in the cart, the note is saved in localStorage together with the cart, using a separate key for each user (`campuseats-cart-<uid>`), so it is still there after a refresh. When the order is placed, the note is saved inside the order in Firestore, and offline access to that data is Firestore's job (Week 11).

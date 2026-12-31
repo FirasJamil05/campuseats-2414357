@@ -80,3 +80,13 @@ NONE
 - One thing the AI got wrong and how I fixed it: Claude's first version added the My cart shortcut but kept VERSION as campuseats-v1, so browsers
   that had already opened my app would still get the old manifest from the cache. I changed VERSION to campuseats-v2 and checked in DevTools that
   the old cache was deleted.
+
+## Week 10
+- Tool(s): Claude
+- What I asked AI: I asked Claude to guide me step by step through Lab 10 Part B, including the TODO parts: vite-plugin-pwa, the navigation
+  fallback, the menu photo cache and the update prompt.
+- What I kept, changed or rejected, and why: I typed the code into my own project and tested each step. I kept my Week 9 My cart shortcut in the
+  new manifest.
+- One thing the AI got wrong and how I fixed it: Claude's first instruction for testing the update prompt was too short. It did not say what to
+  change in Footer.jsx or why the old footer should still show, so I could not follow it. I asked again, then tested it by adding v2 to the
+  footer, building again and clicking Reload.
