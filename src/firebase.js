@@ -1,6 +1,10 @@
 import { initializeApp } from 'firebase/app'
 import { getAuth } from 'firebase/auth'
-import { getFirestore } from 'firebase/firestore'
+import {
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
+} from 'firebase/firestore'
 
 const firebaseConfig = {
     apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -15,5 +19,8 @@ const firebaseConfig = {
 export const app = initializeApp(firebaseConfig)
 // Connect Authentication
 export const auth = getAuth(app)
-// Connect Firestore
-export const db = getFirestore(app)
+// A copy lives in IndexedDB: reads work offline, and writes made offline
+// wait in a queue until the connection returns.
+export const db = initializeFirestore(app, {
+    localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
+})

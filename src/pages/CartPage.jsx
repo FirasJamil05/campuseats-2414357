@@ -7,19 +7,30 @@ import CheckoutForm from '../components/CheckoutForm.jsx'
 import { useCart } from '../hooks/useCart.js'
 import { useAuth } from '../hooks/useAuth.js'
 import { placeOrders } from '../services/orders.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 
 function CartPage() {
   const {cart, total, clearCart} = useCart()
   const { user } = useAuth()
   const navigate = useNavigate()
+  const online = useOnlineStatus()
   const [error, setError] = useState('')
-
+  
   async function handlePlaceOrder(details) {
     setError('')
-    try { // TODO 4: await placeOrders(user, cart, details), then clearCart(), then navigate('/orders') 
-     await placeOrders(user, cart, details)
-     clearCart()
-     navigate('/orders')
+    
+    // Offline: do not wait. Firestore keeps the order on the phone, sends it later.
+    if (!online) {
+      placeOrders(user, cart, details).catch((err) => console.error('Not sent:', err))
+      clearCart()
+      navigate('/orders')
+      return
+    }
+    
+    try {
+      await placeOrders(user, cart, details) // online: wait, so errors can be shown
+      clearCart()
+      navigate('/orders')
     } catch (err) {
       setError(`Could not place the order: ${err.message}`)
     }

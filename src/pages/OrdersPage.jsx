@@ -5,11 +5,8 @@ import OrderStatus from '../components/OrderStatus.jsx'
 import OrderActions from '../components/OrderActions.jsx'
 
 function OrdersPage() {
-  const {
-    orders,
-    loading,
-    error
-  } = useMyOrders()
+  // 1. At the top
+  const { orders, loading, error, fromCache } = useMyOrders()
 
   if (loading) return <Loading />
 
@@ -37,6 +34,8 @@ function OrdersPage() {
   return (
     <section>
       <h2 className="section-title">My Orders</h2>
+      
+      {fromCache && <p className="cache-note">Saved copy from your last connection.</p>}
 
       <ul className="order-list">
         {orders.map((order) => (
@@ -67,6 +66,7 @@ function OrdersPage() {
                   {item.note?.trim() && (
                     <p className="order-saved-note">
                       <strong>Order note:</strong> {item.note}
+                      {order.pending && <em> (Waiting to send)</em>}
                       </p>
                     )}
                 </li>
@@ -85,6 +85,12 @@ function OrdersPage() {
             </p>
 
             <OrderStatus status={order.status} />
+            
+            {order.pending && (
+              <p className="pending-note">
+                Waiting to send: it will go automatically when you are online.
+                </p>
+              )}
 
             {order.status === 'Received' && (
               <OrderActions order={order} />

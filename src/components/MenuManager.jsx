@@ -6,6 +6,7 @@ import {
   setItemAvailable,
   deleteMenuItem,
 } from '../services/vendors.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
 
 const EMPTY = {
   name: '',
@@ -24,6 +25,8 @@ function MenuManager({ vendorId }) {
 
   const [values, setValues] = useState(EMPTY)
   const [error, setError] = useState('')
+  const [note, setNote] = useState('')
+  const online = useOnlineStatus()
 
   const handleChange = (e) =>
     setValues((prev) => ({
@@ -39,16 +42,22 @@ function MenuManager({ vendorId }) {
     if (!values.name.trim() || !(price > 0)) {
       return setError('Name and a price above 0 are required.')
     }
-
+    
     setError('')
-
+    setNote('')
+    
+    const item = { ...values, name: values.name.trim(), price }
+    
+    // Offline: do not wait. Firestore keeps the item and sends it later.
+    if (!online) {
+      addMenuItem(vendorId, item).catch((err) => console.error('Not sent:', err))
+      setValues(EMPTY)
+      setNote('Saved on this device. It will sync when you are back online.')
+      return
+    }
+    
     try {
-      await addMenuItem(vendorId, {
-        ...values,
-        name: values.name.trim(),
-        price,
-      })
-
+      await addMenuItem(vendorId, item)
       setValues(EMPTY)
     } catch (err) {
       setError(err.message)
@@ -109,6 +118,8 @@ function MenuManager({ vendorId }) {
             {error}
           </p>
         )}
+
+        {note && <p className="pending-note" role="status">{note}</p>}
 
         <button type="submit" className="btn">
           Add item

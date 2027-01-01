@@ -31,7 +31,16 @@ https://campuseats-2414357.web.app
 | Page URLs (/, /vendor/:id) | navigateFallback | index.html | These pages are not real files. The worker returns index.html and React Router shows the right page, even offline |
 | /__/auth/ (Google sign-in) | Denylist | Network only | Google sign-in needs the internet, so the worker must not answer it with index.html |
 | Menu photos (links) | menu-images | CacheFirst | A photo rarely changes, so loading the saved copy is faster and saves mobile data. Up to 60 photos are kept for 30 days |
-| Firestore and Auth | Not the worker | (Week 11) | Menus, orders and login must be up to date. Firestore has its own offline cache, which I switch on in Week 11 |
+| Firestore data | Firestore local cache | IndexedDB + write queue | Menus and orders load from the saved copy, offline writes wait and send on reconnect |
+| Auth (log in, register) | Not the worker | Network only | Only the server can check a password, so the buttons are disabled offline |
 
 ## Order Notes per Item: why no cache rule
 An order note is text that the student types, not a file that the app downloads, so the service worker has nothing to cache. While the student is still in the cart, the note is saved in localStorage together with the cart, using a separate key for each user (`campuseats-cart-<uid>`), so it is still there after a refresh. When the order is placed, the note is saved inside the order in Firestore, and offline access to that data is Firestore's job (Week 11).
+
+## Offline checklist
+- [✅] Visit home and one vendor online, go offline, reload: menus show
+- [✅] Place an order offline: the cart empties and "Waiting to send" shows
+- [✅] Reconnect: the label disappears and the order is in the Firestore console
+- [✅] Offline, Log in and Register are disabled with a message
+- [✅] Vendor adds a menu item offline: it syncs when back online
+- [✅] My feature: an order note written offline shows "(Waiting to send)", then syncs

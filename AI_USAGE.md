@@ -90,3 +90,12 @@ NONE
 - One thing the AI got wrong and how I fixed it: Claude's first instruction for testing the update prompt was too short. It did not say what to
   change in Footer.jsx or why the old footer should still show, so I could not follow it. I asked again, then tested it by adding v2 to the
   footer, building again and clicking Reload.
+
+## Week 11
+- Tool(s): Claude
+- What I asked AI: I asked Claude to guide me step by step through Lab 11 Part B, including the TODO parts and my B6 feature, Order Notes per 
+  Item.
+- What I kept, changed or rejected, and why: I kept the code that followed the lab sheet and changed some parts to match my own files. I left out
+  connectFirestoreEmulator because my project does not use the emulator.
+- One thing the AI got wrong and how I fixed it: Claude told me to add the useOnlineStatus import in MenuManager.jsx but did not show the exact
+  line. I wrote it without curly braces and the build failed. I fixed it by using import { useOnlineStatus }.

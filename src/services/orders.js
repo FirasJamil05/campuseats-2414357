@@ -5,7 +5,7 @@ export const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
 
 // One order per vendor in the cart, all in a single batch.
 // Place one order for each vendor
-export async function placeOrders(user, cart, details) {
+export function placeOrders(user, cart, details) {
   const byVendor = new Map()
   for (const line of cart) {
     const lines = byVendor.get(line.item.vendorId) ?? []
@@ -37,37 +37,47 @@ export async function placeOrders(user, cart, details) {
       createdAt: serverTimestamp(),
     })
   }
+  
+  return batch.commit()
+}
 
-  await batch.commit()
+// Newest first. An order still waiting to send has no server time yet,
+// so we treat it as "now" and it goes to the top.
+function newestFirst(orders) {
+  return orders.sort(
+    (a, b) =>
+      (b.createdAt?.toMillis?.() ?? Date.now()) -
+      (a.createdAt?.toMillis?.() ?? Date.now())
+  )
+}
+
+// Listen to orders where one field equals one value.
+// includeMetadataChanges: run again when a queued write reaches the server.
+// fromCache = this copy is from the last visit.
+function subscribeWhere(field, value, onData, onError) {
+  const q = query(collection(db, 'orders'), where(field, '==', value))
+
+  return onSnapshot(
+    q,
+    { includeMetadataChanges: true },
+    (s) =>
+      onData(
+        newestFirst(
+          s.docs.map((d) => ({
+            id: d.id,
+            ...d.data(),
+            pending: d.metadata.hasPendingWrites,
+          })),
+        ),
+        s.metadata.fromCache,
+      ),
+    onError,
+  )
 }
 
 // Read orders belonging to one student
 export function subscribeToMyOrders(uid, onData, onError) {
-    // TODO 3: const q = query(collection(db, 'orders'), where(...)) only this student's orders
-    const q = query(
-    collection(db, 'orders'),
-    where('studentUid', '==', uid)
-  )
-
-  return onSnapshot(
-    q,
-    (snapshot) => {
-      const orders = snapshot.docs.map((d) => ({
-        id: d.id,
-        ...d.data()
-      }))
-
-      // Sort newest first
-      orders.sort(
-        (a, b) =>
-          (b.createdAt?.toMillis?.() ?? Date.now()) -
-          (a.createdAt?.toMillis?.() ?? Date.now())
-      )
-
-      onData(orders)
-    },
-    onError,
-  )
+  return subscribeWhere('studentUid', uid, onData, onError)
 }
 
 // Change pickup time
@@ -85,23 +95,9 @@ export function cancelOrder(orderId) {
   )
 }
 
-
 // Read orders belonging to one vendor
 export function subscribeToVendorOrders(ownerUid, onData, onError) {
-  const q = query(
-    collection(db, 'orders'),
-    where('vendorOwnerUid', '==', ownerUid)
-  )
-
-  return onSnapshot(
-    q,
-    (snapshot) =>
-      onData(snapshot.docs.map((d) => ({
-        id: d.id,
-        ...d.data()
-      }))),
-    onError,
-  )
+  return subscribeWhere('vendorOwnerUid', ownerUid, onData, onError)
 }
 
 // Update order status
